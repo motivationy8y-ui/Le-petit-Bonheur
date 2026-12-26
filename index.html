@@ -1,1 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18251d">
+  <title>Le Petit Bonheur | Saveurs de Côte d'Ivoire</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #294b38;
+      --dark: #18251d;
+      --cream: #faf7ef;
+      --gold: #c7d66b;
+      --orange: #e98a45;
+      --white: #fffdf8;
+      --muted: #68736b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      padding-bottom: 64px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1140px, 92%); margin: auto; }
+
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 247, 239, 0.96);
+      border-bottom: 1px solid #e9e3d7;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo { font-family: "Playfair Display", serif; font-size: 22px; font-weight: 800; }
+    .logo span { color: #9a6238; }
+
+    .nav-links { display: flex; gap: 25px; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--orange); }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--dark); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid #ccc;
+    }
+
+    .hero { padding: 65px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 45px; }
+
+    .eyebrow {
+      color: #9a6238;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: "Playfair Display", serif; }
+    h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.05; margin: 20px 0; }
+    h1 em { color: #9a6238; font-style: normal; }
+
+    .hero p { color: var(--muted); line-height: 1.8; max-width: 480px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0; }
+
+    .hero-image {
+      height: 440px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px #18251d20;
+    }
+
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .section { padding: 75px 0; }
+    .white { background: var(--white); }
+
+    .section-heading { margin-bottom: 35px; }
+    .section-heading h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 12px; }
+    .section-heading p { color: var(--muted); line-height: 1.7; margin-top: 12px; max-width: 570px; }
+
+    .dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .dish {
+      background: #fff;
+      border: 1px solid #e9e3d7;
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.2s;
+    }
+
+    .dish:hover { transform: translateY(-5px); box-shadow: 0 15px 35px #18251d15; }
+    .dish img { width: 100%; height: 220px; object-fit: cover; }
+    .dish-content { padding: 20px; }
+    .dish h3 { font-size: 22px; margin-bottom: 9px; }
+    .dish p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .price { color: #9a6238; font-size: 12px; font-weight: 700; margin-top: 14px; }
+
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .story img { width: 100%; height: 380px; object-fit: cover; border-radius: 25px; }
+    .story h2 { font-size: 42px; margin: 15px 0; line-height: 1.15; }
+    .story p { color: var(--muted); line-height: 1.8; font-size: 14px; }
+
+    .order-banner {
+      background: var(--green);
+      color: #fff;
+      border-radius: 28px;
+      padding: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .order-banner h2 { font-size: 38px; margin-bottom: 12px; }
+    .order-banner p { color: #d5dfd5; font-size: 14px; line-height: 1.7; }
+    .order-banner .btn { background: var(--gold); color: var(--dark); white-space: nowrap; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 25px; }
+    .contact-info, .order-form {
+      padding: 28px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid #e9e3d7;
+    }
+
+    .contact-info h3, .order-form h3 { font-size: 27px; margin-bottom: 15px; }
+    .contact-info p { color: var(--muted); font-size: 14px; line-height: 1.9; margin: 15px 0; }
+
+    .order-form label { display: block; font-size: 12px; font-weight: 700; margin: 15px 0 7px; }
+    .order-form input, .order-form select, .order-form textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #e9e3d7;
+      border-radius: 12px;
+      background: #fffdf9;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .order-form input:focus, .order-form select:focus, .order-form textarea:focus {
+      border-color: var(--green);
+    }
+
+    .order-form button { width: 100%; margin-top: 18px; }
+    .notice { font-size: 10px; color: #887e6d; margin-top: 12px; line-height: 1.6; }
+
+    footer { background: var(--dark); color: #fff; padding: 35px 0; text-align: center; }
+    footer p { color: #aeb9ae; font-size: 12px; margin-top: 10px; }
+
+    .demo {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 17px;
+      border-radius: 30px;
+      font-size: 10px;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .demo strong { color: var(--gold); }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero-grid, .story, .contact-grid { grid-template-columns: 1fr; }
+      .hero-image { height: 330px; }
+      .dishes { grid-template-columns: 1fr 1fr; }
+      .order-banner { flex-direction: column; align-items: flex-start; padding: 30px; }
+    }
+
+    @media (max-width: 520px) {
+      .dishes { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0; }
+      .story h2 { font-size: 34px; }
+      .order-banner h2 { font-size: 30px; }
+      .contact-info, .order-form { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">SAVEURS IVOIRIENNES • MERMOZ, DAKAR</div>
+
+  <header>
+    <nav class="container">
+      <a href="#accueil" class="logo">LE PETIT <span>BONHEUR.</span></a>
+      <div class="nav-links">
+        <a href="#carte">La carte</a>
+        <a href="#maison">Notre univers</a>
+        <a href="#commande">Commander</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#commande" class="btn">Commander ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Bienvenue chez nous</span>
+          <h1>Un goût de la Côte d’Ivoire <em>à Dakar.</em></h1>
+          <p>
+            Découvrez une cuisine généreuse, des recettes pleines de caractère et le plaisir des bons moments autour d’un repas.
+          </p>
+          <div class="hero-actions">
+            <a href="#commande" class="btn">Découvrir la commande ↗</a>
+            <a href="#carte" class="btn btn-ghost">Explorer la carte</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1100&q=85" alt="Cuisine généreuse">
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="carte">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">À découvrir</span>
+          <h2>Nos inspirations gourmandes</h2>
+          <p>Découvrez une sélection de plats inspirés des saveurs de Côte d’Ivoire.</p>
+        </div>
+
+        <div class="dishes">
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Assiette colorée">
+            <div class="dish-content">
+              <h3>Le plat signature</h3>
+              <p>Une assiette généreuse pour les amateurs de saveurs.</p>
+              <div class="price">Prix à confirmer</div>
+            </div>
+          </article>
+
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Grillades">
+            <div class="dish-content">
+              <h3>Les grillades</h3>
+              <p>Une proposition autour des grillades et accompagnements.</p>
+              <div class="price">Prix à confirmer</div>
+            </div>
+          </article>
+
+          <article class="dish">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80" alt="Plat de riz">
+            <div class="dish-content">
+              <h3>Les spécialités</h3>
+              <p>Des recettes inspirées de la cuisine ivoirienne.</p>
+              <div class="price">Prix à confirmer</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="maison">
+      <div class="container story">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" alt="Préparation culinaire">
+        <div>
+          <span class="eyebrow">Notre univers</span>
+          <h2>Le bonheur se partage aussi dans l’assiette.</h2>
+          <p>
+            Le Petit Bonheur vous invite à découvrir un univers gourmand inspiré des saveurs de Côte d’Ivoire. Cette présentation pourra être enrichie avec l'histoire du restaurant, ses spécialités et ses photographies officielles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="commande">
+      <div class="container">
+        <div class="order-banner">
+          <div>
+            <h2>Une envie gourmande ?</h2>
+            <p>Préparez votre demande en quelques instants. Votre récapitulatif sera transmis sur WhatsApp.</p>
+          </div>
+          <a href="#contact" class="btn">Préparer ma commande ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">À votre service</span>
+          <h2>Votre prochaine commande</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Le Petit Bonheur</h3>
+            <p>
+              Cuisine ivoirienne<br>
+              Mermoz, derrière l'école IAM<br>
+              Dakar, Sénégal
+            </p>
+            <p>
+              Horaires : à confirmer<br>
+              Livraison : à confirmer<br>
+              WhatsApp : à confirmer
+            </p>
+          </div>
+
+          <form class="order-form" id="orderForm">
+            <h3>Préparer une demande</h3>
+
+            <label for="name">Votre prénom</label>
+            <input id="name" required placeholder="Votre prénom">
+
+            <label for="phone">Votre téléphone</label>
+            <input id="phone" required placeholder="77 000 00 00">
+
+            <label for="dish">Votre choix</label>
+            <select id="dish">
+              <option>Le plat signature (exemple)</option>
+              <option>Les grillades (exemple)</option>
+              <option>Les spécialités (exemple)</option>
+              <option>Autre / à préciser</option>
+            </select>
+
+            <label for="quantity">Quantité</label>
+            <select id="quantity">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5 ou plus</option>
+            </select>
+
+            <label for="mode">Mode souhaité</label>
+            <select id="mode">
+              <option>Livraison (à confirmer)</option>
+              <option>Retrait (à confirmer)</option>
+              <option>À discuter</option>
+            </select>
+
+            <label for="details">Précisions</label>
+            <textarea id="details" rows="3" placeholder="Adresse, heure souhaitée..."></textarea>
+
+            <button type="submit" class="btn">Continuer sur WhatsApp ↗</button>
+
+            <p class="notice">
+              Démonstration : les coordonnées, tarifs, horaires et modalités sont à confirmer.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <h3>LE PETIT BONHEUR.</h3>
+      <p>Saveurs de Côte d’Ivoire • Dakar, Sénégal</p>
+      <p>© <span id="year"></span> — Démonstration personnalisable</p>
+      <p>Concept réalisé par SPL Dakar Visibilité</p>
+    </div>
+  </footer>
+
+  <div class="demo">
+    <strong>APERÇU DÉMO</strong> · Informations à confirmer
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "221768388588";
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("orderForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const dish = document.getElementById("dish").value;
+      const quantity = document.getElementById("quantity").value;
+      const mode = document.getElementById("mode").value;
+      const details = document.getElementById("details").value;
+
+      const message =
+        `Bonjour Le Petit Bonheur ! Je souhaite faire une demande de commande.\n` +
+        `Prénom : ${name}\n` +
+        `Téléphone : ${phone}\n` +
+        `Choix : ${dish}\n` +
+        `Quantité : ${quantity}\n` +
+        `Mode souhaité : ${mode}\n` +
+        `Précisions : ${details || "Aucune"}\n` +
+        `Merci de me confirmer la disponibilité et les modalités.`;
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
